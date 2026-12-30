@@ -102,12 +102,12 @@ Same RTX 3090, nine texts, temperature 1: 116 tok/s with [our earlier 3-bit file
 
 ```bash
 # Linux
-curl -fsSL https://github.com/OrtariaCore/OrtariaCore/releases/download/application-0.1.3/install.sh | sh
+curl -fsSL https://github.com/OrtariaCore/OrtariaCore/releases/download/application-0.2.0/install.sh | sh
 ```
 
 ```powershell
 # Windows, PowerShell
-irm https://github.com/OrtariaCore/OrtariaCore/releases/download/application-0.1.3/install.ps1 | iex
+irm https://github.com/OrtariaCore/OrtariaCore/releases/download/application-0.2.0/install.ps1 | iex
 ```
 
 `install-app.sh` and `install-app.ps1` install the version with a window. **Windows is a test version: its engine has never run on a graphics card there.** All the figures of this page come from Linux.
