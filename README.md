@@ -98,13 +98,7 @@ Same RTX 3090, nine texts, temperature 1: 116 tok/s with [our earlier 3-bit file
 
 ## Install
 
-**The easy way.** The application looks at your card, advises a model, downloads it and starts it.
-
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-002FA7?style=for-the-badge)](https://github.com/OrtariaCore/OrtariaCore/releases/latest/download/OrtariaCore-Windows.exe) [![Terminal version for Windows](https://img.shields.io/badge/Terminal_version_for_Windows-060608?style=for-the-badge)](https://github.com/OrtariaCore/OrtariaCore/releases/latest/download/OrtariaCore-Terminal-Windows.exe)
-
-Open the file, and OrtariaCore installs itself for your account, without administrator rights. The files are not signed yet, so Windows may show a warning. **Windows is a test version: its engine has never run on a graphics card there.**
-
-Or with one command:
+[OrtariaCore](https://github.com/OrtariaCore/OrtariaCore) is the engine that runs this model. It needs a GeForce RTX 3000, 4000 or 5000 and the NVIDIA driver 580 or newer. It installs for your account, without administrator rights, and there is nothing else to install.
 
 ```bash
 # Linux
@@ -116,7 +110,31 @@ curl -fsSL https://github.com/OrtariaCore/OrtariaCore/releases/latest/download/i
 irm https://github.com/OrtariaCore/OrtariaCore/releases/latest/download/install.ps1 | iex
 ```
 
-`install-app.sh` and `install-app.ps1` install the version with a window. All the figures of this page come from Linux.
+Then, on both:
+
+```bash
+ortariacore get nemochonk
+ortariacore run nemochonk
+```
+
+`get` downloads the version for your card and your RAM: 36.5 GB, or 30.6 GB for the compact one, with the image encoder, checks the files, and goes on from where it was if it is cut. `run` chooses the settings from the memory that is free, then the OpenAI-compatible API is at `http://127.0.0.1:8080/v1`. Ctrl+C stops it. [First question, other programs, problems](https://github.com/OrtariaCore/OrtariaCore#3-start-it).
+
+### Which version, with how much RAM
+
+The table at the top goes by the card. The RAM that is free counts too, and `ortariacore get nemochonk` looks at both. With a 16 GB card and less than about 23,700 MiB of RAM free, it takes the compact version, `nano-iq2xxs-m5r2.gguf`. To choose yourself: `ortariacore get nemochonk normal` or `ortariacore get nemochonk compact`.
+
+Tried on 31 December 2026 with 16 GB of an RTX 3090, the rest of its memory being taken, and a simulated amount of free RAM:
+
+| Version | Free RAM | Result |
+|---|---:|---|
+| compact | 17,500 MiB | starts, answers right, reads an image |
+| compact | 16,500 MiB | starts, answers right |
+| normal | 17,500 MiB | does not start: says that 3,652 MiB are missing |
+| normal | 24,600 MiB | starts and answers right, even when other programs take 1,100 MiB while it loads |
+
+When the RAM runs short while it loads, the engine first gives up its optional copies. If that is not enough, it stops and says how much is missing. This was not tried on a real 16 GB card, nor on Windows.
+
+**Windows is a test version: its engine has never run on a graphics card there.** All the figures of this page come from Linux.
 
 **By hand**, on Linux, with the CUDA toolkit 13 and an NVIDIA driver 580 or newer:
 
